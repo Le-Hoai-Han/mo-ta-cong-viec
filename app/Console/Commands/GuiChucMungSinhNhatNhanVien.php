@@ -67,7 +67,7 @@ class GuiChucMungSinhNhatNhanVien extends Command
             }
             }
 
-            $bccEmails = collect([
+            $ccEmails = collect([
             'han.le@3ds.vn',
             config('services.email.nhan-su')
         ])->filter();
@@ -76,7 +76,7 @@ class GuiChucMungSinhNhatNhanVien extends Command
             if($user->profile && $user->profile->birthday != null){
                 if(date('m-d') == date('m-d',strtotime($user->profile->birthday))){
                     Mail::to($user->email)
-                    ->bcc($bccEmails)
+                    ->cc($ccEmails)
                     ->send(new GuiEmailChucMungSinhNhatNhanVienMail($user));
                 }
 
