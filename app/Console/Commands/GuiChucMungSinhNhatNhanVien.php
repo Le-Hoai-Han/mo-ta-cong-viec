@@ -69,7 +69,7 @@ class GuiChucMungSinhNhatNhanVien extends Command
 
             $ccEmails = collect([
             'han.le@3ds.vn',
-            config('services.email.nhan-su')
+            env('EMAIL_NHAN_SU')
         ])->filter();
 
             // check nếu hôm này là sinh nhật thì gửi email chúc mừng

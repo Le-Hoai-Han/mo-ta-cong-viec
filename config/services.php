@@ -34,7 +34,7 @@ return [
         'url' => env('GETFLY_URL_V6'),
     ],
 
-    'enail' => [
+    'email' => [
         'nhan-su' => env('EMAIL_NHAN_SU'),
     ],
     'tiny' => [
