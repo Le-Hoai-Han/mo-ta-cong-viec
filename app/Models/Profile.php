@@ -22,7 +22,8 @@ class Profile extends Model
         'district_id',
         'workplace',
         'department_id',
-        'position'
+        'position',
+        'nick_name',
     ];
 
  

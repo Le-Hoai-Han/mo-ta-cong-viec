@@ -101,6 +101,7 @@
         @include('front.vitri.show._mo_ta_vi_tri', [
             'viTri' => $viTri,
             'listPhongBan' => $listPhongBan,
+            'listCongTy' => $listCongTy,
             'sectionNumber' => $sectionCounter++
         ])
 

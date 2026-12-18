@@ -16,12 +16,14 @@ class ViTri extends Component
     public $listViTri;
     public $listUser;
     public $listPhongBan;
-    public function __construct($viTri,$listViTri,$listUser,$listPhongBan)
+    public $listCongTy;
+    public function __construct($viTri,$listViTri,$listUser,$listPhongBan, $listCongTy)
     {
         $this->viTri = $viTri;
         $this->listViTri = $listViTri;
         $this->listUser = $listUser;
         $this->listPhongBan = $listPhongBan;
+        $this->listCongTy = $listCongTy;
     }
 
     /**
@@ -36,6 +38,7 @@ class ViTri extends Component
             'listViTri' => $this->listViTri,
             'listUser' => $this->listUser,
             'listPhongBan' => $this->listPhongBan,
+            'listCongTy' => $this->listCongTy,
         ]);
     }
 }

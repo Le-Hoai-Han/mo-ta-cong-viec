@@ -13,6 +13,7 @@ class Vitri extends Model
     protected $table = 'tochuc___vi_tri';
     protected $fillable = [
         'ten_vi_tri',
+        'id_cong_ty',
         'id_vi_tri_quan_ly',
         'phong_ban',
         'id_phong_ban',
@@ -42,6 +43,11 @@ class Vitri extends Model
             }
             // $viTri->save();
         });
+    }
+
+    public function congTy()
+    {
+        return $this->belongsTo(CongTy::class, 'id_cong_ty');
     }
 
     public function capQuanLy()
@@ -133,6 +139,7 @@ class Vitri extends Model
         foreach ($viTri->capDuoi as $item) {
             $user = $item->user;
             $userName = $user->name ?? 'Đang cập nhật';
+            $nickName = $user && $user->profile->nick_name != null ?  $user->profile->nick_name : $userName;
 
             $node = [
                 'text' => [

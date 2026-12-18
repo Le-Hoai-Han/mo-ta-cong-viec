@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Front;
 
+use App\Models\CongTy;
 use App\Models\NhiemVu;
 use App\Models\PhongBan;
 use App\Models\Role;
@@ -60,6 +61,7 @@ class FrontViTriController extends RoutingController
     public function show(Vitri $viTri)
     {
         $listViTri = Vitri::select(['id', 'ten_vi_tri', 'id_user'])->get();
+        $listCongTy = CongTy::select(['id','ten_cong_ty','ten_viet_tat'])->get();
         $listUser = User::ActiveEmployees()->select(['id', 'name'])->get();
         $listNhiemVu = NhiemVu::select(['id', 'ten_nhiem_vu'])->get();
         $roles = Role::pluck('name', 'id');
@@ -73,6 +75,7 @@ class FrontViTriController extends RoutingController
             'listNhiemVu' => $listNhiemVu,
             'roles' => $roles,
             'listPhongBan' => $listPhongBan,
+            'listCongTy' => $listCongTy,
             'action' => $action,
         ]);
     }
@@ -144,6 +147,12 @@ class FrontViTriController extends RoutingController
             );
         }
 
+        if ($request->fillable == 'cong_ty') {
+            $viTri->update(
+                ['id_cong_ty' => $request->value]
+            );
+        }
+
         if ($request->fillable == 'noi_lam_viec') {
             $viTri->update(
                 ['noi_lam_viec' => $request->value]
@@ -160,6 +169,7 @@ class FrontViTriController extends RoutingController
             $viTri->update([
                 'ten_vi_tri' => $request->ten_vi_tri,
                 'id_phong_ban' => $request->id_phong_ban,
+                'id_cong_ty' => $request->id_cong_ty,
                 'id_vi_tri_quan_ly' => $request->id_vi_tri_quan_ly,
                 'id_user' => $request->id_user,
                 'noi_lam_viec' => $request->noi_lam_viec,
@@ -236,6 +246,7 @@ class FrontViTriController extends RoutingController
         $validate = Validator::make($data, [
             'ten_vi_tri' => 'required',
             'id_phong_ban' => 'required',
+            'id_cong_ty' => 'required',
             'noi_lam_viec' => 'required',
             'muc_dich' => 'required',
             'id_vi_tri_quan_ly' => 'required',
@@ -244,6 +255,7 @@ class FrontViTriController extends RoutingController
         ], [
             'ten_vi_tri.required' => 'Tên vị trí không được bỏ trống',
             'id_phong_ban.required' => 'Tên phòng ban không được bỏ trống',
+            'id_cong_ty.required' => 'Tên công ty không được bỏ trống',
             'noi_lam_viec.required' => 'Nơi làm việc không được bỏ trống',
             'muc_dich.required' => 'Mục đích không được bỏ trống',
         ]);

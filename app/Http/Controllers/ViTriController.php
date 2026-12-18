@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 // use App\Http\Controllers\Controller;
 
+use App\Models\CongTy;
 use App\Models\User;
 use App\Models\Vitri;
+use App\Models\PhongBan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Routing\Controller;
@@ -33,10 +35,12 @@ class ViTriController extends Controller
     public function create()
     {
         $listViTri = ViTri::select(['id','ten_vi_tri','id_user'])->get();
-        $listUser = User::select(['id','name'])->get();
+        $listUser = User::select(['id','name'])->where('type',1)->where('status',1)->get();
+        $listPhongBans = PhongBan::all();
         return view('back-end.vi-tri.create',[
             'listViTri'=>$listViTri,
             'listUser'=>$listUser,
+            'listPhongBans'=>$listPhongBans,
         ]);
     }
 
@@ -49,6 +53,16 @@ class ViTriController extends Controller
     public function store(Request $request)
     {
         $data = $this->__validate($request->all());
+        if ($data['id_vi_tri_quan_ly'] == 'max') {
+            $timviTriCaoNhatDaCo = ViTri::where('id_vi_tri_quan_ly', 0)->first();
+            
+            if ($timviTriCaoNhatDaCo) {
+                return redirect()->back()
+                    ->with('error', 'Vị trí cao nhất đã có trước đó') 
+                    ->withInput();
+            }
+        
+        }
         Vitri::create($data);
         return redirect()->route('vi-tri.index')->with('Thêm vị trí thành công');
     }
@@ -77,10 +91,14 @@ class ViTriController extends Controller
     {
         $listViTri = ViTri::select(['id','ten_vi_tri','id_user'])->get();
         $listUser = User::select(['id','name'])->get();
+        $listPhongBans = PhongBan::all();
+        $listCongTy = CongTy::all();
         return view('back-end.vi-tri.edit',[
             'listViTri' =>  $listViTri,
             'viTri' => $viTri,
             'listUser'=>$listUser,
+            'listPhongBans'=>$listPhongBans,
+            'listCongTy'=>$listCongTy,
         ]);
     }
 
@@ -112,11 +130,11 @@ class ViTriController extends Controller
     public function __validate($data){
         $validate = Validator::make($data,[
             'ten_vi_tri' => 'required',
-            'id_phong_ban' => 'required',
+            'id_phong_ban' => 'nullable',
             'noi_lam_viec' => 'required',
             'muc_dich' => 'required',
-            'id_vi_tri_quan_ly' => 'required',
-            'id_user' =>'required'
+            'id_vi_tri_quan_ly' => 'nullable',
+            'id_user' =>'nullable'
         ],[
             'ten_vi_tri.required' => 'Tên vị trí không được bỏ trống',
             'id_phong_ban.required' => 'Phòng ban không được bỏ trống',

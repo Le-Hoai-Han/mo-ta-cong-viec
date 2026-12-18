@@ -80,6 +80,16 @@
                             <input type="text" class="form-control" name="noi_lam_viec" placeholder="Nhập nơi làm việc" value="{{ old('noi_lam_viec', $viTri->noi_lam_viec) }}" id="input-noi-lam-viec-edit-vi-tri">
                         </div>
 
+                        <div class="form-group">
+                            <label for="cong_ty">Công ty</label>
+                            <select name="id_cong_ty" class="form-control" id="input-cong-ty-edit-vi-tri">
+                                <option value="">Chưa cập nhật</option>
+                                @foreach ($listCongTy as $congTy)
+                                    <option {{ $viTri->id_cong_ty == $congTy->id ? 'selected' :'' }} value="{{ $congTy->id }}">{{ $congTy->ten_viet_tat }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <div class="form-group full-width">
                             <label for="muc_dich">Mục đích</label>
                             <textarea rows="4" class="form-control" name="muc_dich" placeholder="Nhập mục đích" id="input-muc-dich-edit-vi-tri">{{ old('muc_dich', $viTri->muc_dich) }}</textarea>
@@ -118,11 +128,20 @@
                             <input class="form-control" name="ten_vi_tri" type="text" placeholder="Tên vị trí" value="{!! old('ten_vi_tri') !!}" id="input-add-ten-vi-tri">
                         </div>
                         <div>
-                            <label for="phong_ban">Phòng ban</label>
-                            <select name="id_phong_ban" class="form-control" id="input-phong-ban-add-vi-tri">
+                            <label for="">Phòng ban</label>
+                            <select name="id_" class="form-control" id="input-phong-ban-add-vi-tri">
                                 <option value="">Chưa cập nhật</option>
                                 @foreach ($listPhongBan as $phongBan)
-                                    <option value="{{ $phongBan->id }}">{!! old('phong_ban', $phongBan->name) !!}</option>
+                                    <option value="{{ $phongBan->id }}">{!! old('', $phongBan->name) !!}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label for="">Công ty</label>
+                            <select name="id_cong_ty" class="form-control" id="input-cong-ty-add-vi-tri">
+                                <option value="">Chưa cập nhật</option>
+                                @foreach ($listCongTy as $congTy)
+                                    <option value="{{ $congTy->id }}">{!! old('', $congTy->ten_viet_tat) !!}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -216,12 +235,29 @@
             valueInputPhongBanEditViTri = inputValue
         })
 
+        //Thay đổi giá trị input công ty
+        var inputCongTyEditViTri = document.getElementById('input-cong-ty-edit-vi-tri');
+        var valueInputCongTyEditViTri = inputCongTyEditViTri.value;
+
+        inputCongTyEditViTri.addEventListener('change',function(element){
+            var inputValue = element.target.value;
+            valueInputCongTyEditViTri = inputValue
+        })
+
         //Thay đổi giá trị input phòng ban khi add vị trí
         var inputPhongBanAddViTri = document.getElementById('input-phong-ban-add-vi-tri');
         var valueInputPhongBanAddViTri = inputPhongBanAddViTri.value;
         inputPhongBanAddViTri.addEventListener('change',function(element){
             var inputValueAddViTri = element.target.value;
             valueInputPhongBanAddViTri = inputValueAddViTri
+        })
+
+        //Thay đổi giá trị input cong ty khi add vị trí
+        var inputCongTyAddViTri = document.getElementById('input-cong-ty-add-vi-tri');
+        var valueInputCongTyAddViTri = inputPhongBanAddViTri.value;
+        inputCongTyAddViTri.addEventListener('change',function(element){
+            var inputValueAddViTri = element.target.value;
+            valueInputCongTyAddViTri = inputValueAddViTri
         })
 
         // Thay đổi giá trị select vị trí cấp trên
@@ -350,6 +386,7 @@
                     "_token": "{{ csrf_token() }}",
                     "ten_vi_tri": valueInputEditTenViTri,
                     "id_phong_ban": valueInputPhongBanEditViTri,
+                    "id_cong_ty": valueInputCongTyEditViTri,
                     "id_vi_tri_quan_ly": idViTriCapTren,
                     "id_user": idUser,
                     "noi_lam_viec": valueNoiLamViec,
@@ -387,6 +424,7 @@
                     id_vi_tri_quan_ly:"{{$viTri->id}}",
                     ten_vi_tri:valueInputAddViTri,
                     id_phong_ban:valueInputPhongBanAddViTri,
+                    id_cong_ty:valueInputCongTyAddViTri,
                     noi_lam_viec: valueAddNoiLamViec,
                     muc_dich:valueAddMucDich,
                     id_user:idAddUser,
