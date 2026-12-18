@@ -85,7 +85,7 @@
         </td>
         <td>
         @if ($kiemTra)
-            <div data-action="updateViTri" data-id="{{ $viTri->capQuanly->id }}" data-fillable="id_vi_tri_quan_ly" ondblclick="editTask(this, {{$viTri->id}})">
+            <div data-action="updateViTri" data-id="{{ $viTri->capQuanly ? $viTri->capQuanly->id :'' }}" data-fillable="id_vi_tri_quan_ly" ondblclick="editTask(this, {{$viTri->id}})">
                 <p id="id_vi_tri_quan_ly">{{ $viTri->capQuanly ?  $viTri->capQuanly->ten_vi_tri :'Chưa cập nhật' }}</p>
             </div>
         @else
@@ -131,7 +131,7 @@
 </table>
 
 
-<x-vi-tri :viTri="$viTri" :listViTri="$listViTri" :listUser="$listUser" :listPhongBan="$listPhongBan" />
+<x-vi-tri :viTri="$viTri" :listViTri="$listViTri" :listUser="$listUser" :listPhongBan="$listPhongBan" :listCongTy="$listCongTy" />
 @push('scripts')
     <script>
         var btnUnlockVitri = document.getElementById('unlock-vi-tri');
